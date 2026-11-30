@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Joy Li Jueyi 的个人数字作品集：生成式 AI、未来工作、人机协作与 AI 产品探索。" name="description"/>
+<title>Joy Li Jueyi — Personal ePortfolio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,400;0,500;1,400&amp;family=Noto+Serif+SC:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+<style>
+    .employment-block,.skills-insight,.design-thinking,.project-video-evidence,.reflection-model,.personal-radar-panel{margin:3.5rem 0}
+    .employment-copy{max-width:850px}.employment-copy h3,.skills-insight h3,.design-thinking h3,.project-video-evidence h3,.reflection-model h3,.personal-radar-panel h3{font-family:'Noto Serif SC',serif;font-size:1.45rem;font-weight:500;margin:.6rem 0 1rem}
+    .employment-copy p,.skills-insight-heading p,.design-steps p,.video-intro,.reflection-model-note,.personal-radar-panel p{line-height:1.9;color:#65615d}
+    .skills-insight{display:grid;grid-template-columns:1fr 1.1fr;gap:2rem;align-items:center;padding:2rem 0;border-top:1px solid #e8e3dc;border-bottom:1px solid #e8e3dc}
+    .radar-card{background:#fbfaf8;border:1px solid #e8e3dc;border-radius:18px;padding:1rem}
+    .radar-chart{width:100%;height:auto;max-height:380px}
+    .radar-grid polygon{fill:none;stroke:#ded8cf;stroke-width:1}.radar-grid line{stroke:#e5dfd7;stroke-width:1}
+    .radar-area{stroke-width:2;fill-opacity:.14}.radar-ai{fill:#a8a08e;stroke:#8d806e}.radar-human{fill:#7c9b8a;stroke:#638574}
+    .radar-labels{font:12px 'DM Sans','Noto Serif SC',sans-serif;fill:#5f5a54}
+    .radar-legend{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;font-size:.8rem;color:#777}.radar-legend span{display:flex;align-items:center;gap:.4rem}.radar-legend i{width:10px;height:10px;border-radius:50%;display:inline-block}.legend-ai{background:#8d806e}.legend-human{background:#638574}
+    .design-thinking{padding:2rem;background:#f5f3ef;border-radius:18px}.design-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-top:1.5rem}.design-steps article{border-top:1px solid #b9b1a5;padding-top:.8rem}.design-steps article span{font-size:.65rem;letter-spacing:.08em;color:#8b806f}.design-steps h4{margin:.55rem 0;font-size:.95rem}.design-steps p{font-size:.82rem}
+    .project-video-evidence{margin-top:3rem}.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1.2rem}.video-grid figure{margin:0}.video-grid video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#111;border-radius:12px}.video-grid figcaption{padding:.7rem 0;color:#625d56;font-size:.86rem}.video-grid figcaption b{margin-right:.5rem;color:#9a8b77}
+    .reflection-model{padding:1.5rem 1.8rem;background:#f5f3ef;border-radius:16px;margin-bottom:1.5rem}.reflection-text h4{font-size:.95rem;margin:1.6rem 0 .4rem;color:#82735f}.personal-radar-panel{display:grid;grid-template-columns:.9fr 1.1fr;gap:2rem;align-items:center;padding:2rem 0;border-top:1px solid #e8e3dc}.radar-pending{display:inline-block;padding:.45rem .8rem;background:#eee9e1;border-radius:20px;font-size:.8rem}.personal-radar-placeholder{opacity:.85}.radar-center-text{font:16px 'Noto Serif SC',serif;fill:#938a7e}
+    @media(max-width:800px){.skills-insight,.personal-radar-panel{grid-template-columns:1fr}.design-steps{grid-template-columns:1fr 1fr}.video-grid{grid-template-columns:1fr}}
+    @media(max-width:520px){.design-steps{grid-template-columns:1fr}}
+  
+    .personal-radar-section{margin:3.8rem 0;padding:2.2rem 0;border-top:1px solid #e8e3dc}
+    .personal-radar-intro{max-width:760px;margin-bottom:1.5rem}
+    .personal-radar-intro h3{font-family:'Noto Serif SC',serif;font-size:1.55rem;font-weight:500;margin:.6rem 0}
+    .personal-radar-intro p:not(.eyebrow){color:#65615d;line-height:1.9}
+    .personal-radar-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+    .personal-radar-card{background:#fbfaf8;border:1px solid #e8e3dc;border-radius:18px;padding:1.2rem;min-width:0}
+    .personal-radar-card h4{font-family:'Noto Serif SC',serif;font-weight:500;font-size:1.12rem;margin:.45rem 0}
+    .radar-card-kicker{font-size:.65rem;letter-spacing:.12em;color:#9a8b77}
+    .radar-scoreline{font-size:.82rem;color:#777}.radar-scoreline strong{font-size:1rem;color:#4f665a}
+    .radar-card-chart{width:100%;overflow:hidden}
+    .radar-six{width:100%;height:auto;max-height:420px}
+    .radar-six .radar-grid polygon{fill:none;stroke:#ded8cf;stroke-width:1}
+    .radar-six .radar-grid line{stroke:#e5dfd7;stroke-width:1}
+    .radar-six .radar-labels{font:11px 'DM Sans','Noto Serif SC',sans-serif;fill:#5f5a54}
+    .radar-six text:not(.radar-center-text){font:11px 'DM Sans','Noto Serif SC',sans-serif;fill:#5f5a54}
+    .radar-six .radar-primary{fill:#7c9b8a;stroke:#638574;stroke-width:2;fill-opacity:.22}
+    .radar-six .radar-compare{fill:#b69a78;stroke:#a28765;stroke-width:2;fill-opacity:.13}
+    .radar-six .primary-dot{fill:#638574}.radar-six .compare-dot{fill:#a28765}
+    .radar-six .radar-center-text{font:13px 'Noto Serif SC',serif;fill:#81796e}
+    .radar-caption{font-size:.8rem;color:#777;line-height:1.7;margin:.5rem 0 0}
+    .personal-radar-wide{grid-column:1/-1}
+    .radar-gap-layout{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:center}
+    .radar-gap-copy{font-size:.82rem;color:#625d56}
+    .gap-key{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:.25rem}
+    .current-key{background:#638574}.target-key{background:#a28765}
+    .gap-list{list-style:none;padding:0;margin:.8rem 0}
+    .gap-list li{display:grid;grid-template-columns:1fr auto auto;gap:.65rem;padding:.55rem 0;border-bottom:1px solid #ebe6df;align-items:center}
+    .gap-list li b{font-weight:500}.gap-list li span{color:#777;font-variant-numeric:tabular-nums}.gap-list li em{font-style:normal;color:#718b7b;font-weight:600}
+    @media(max-width:850px){.personal-radar-grid{grid-template-columns:1fr}.personal-radar-wide{grid-column:auto}.radar-gap-layout{grid-template-columns:1fr}}
+
+  
+    .industry-skill-matrix{margin:3rem 0;padding:1.6rem;background:#f7f4ee;border-radius:16px}
+    .industry-skill-matrix h3{font-family:'Noto Serif SC',serif;font-weight:500;font-size:1.35rem;margin:.5rem 0 1rem}
+    .skill-table-wrap{overflow-x:auto}
+    .skill-table{width:100%;border-collapse:collapse;font-size:.82rem;color:#5f5a54}
+    .skill-table th,.skill-table td{padding:.8rem .65rem;text-align:left;border-bottom:1px solid #e5ded4;vertical-align:top}
+    .skill-table th{font-weight:600;color:#8d7b63;background:#eee8de}
+    .skill-table td:first-child{white-space:nowrap;font-weight:600;color:#4f4a43}
+    @media(max-width:600px){.skill-table{min-width:560px}}
+
+  </style>
+</head>
+<body>
+<div class="topline"><span>JOY LI JUEYI</span><span>PERSONAL E-PORTFOLIO · 2026</span></div>
+<header class="nav-wrap">
+<a class="brand" href="#home">joy<span>.</span></a>
+<button aria-expanded="false" aria-label="打开导航" class="menu-toggle">☰</button>
+<nav class="nav">
+<a href="#about">ABOUT</a>
+<a href="#technology">AI &amp; WORK</a>
+<a href="#workplace">WELL-BEING</a>
+<a href="#journey">MY JOURNEY</a>
+<a href="#project">PROJECT</a>
+</nav>
+</header>
+<main>
+<section class="hero section" id="home">
+<div class="hero-copy">
+<p class="eyebrow">A PERSONAL JOURNAL OF TECHNOLOGY &amp; GROWTH</p>
+<h1>Learning to shape<br/><em>the future of work.</em></h1>
+<p class="hero-intro">你好，我是 Joy，软件工程背景，正在探索 AI 产品与人机协作。</p>
+<p class="hero-sub">I’m interested in how emerging technology can solve real problems, create thoughtful products, and make work more human.</p>
+<a class="text-link" href="#about">EXPLORE MY PORTFOLIO <span>↘</span></a>
+</div>
+<div class="hero-photo-wrap">
+<div class="photo-frame">
+<img alt="Joy Li Jueyi 个人正式照片" src="assets/joy-portrait.jpg"/>
+</div>
+<div class="photo-note">LI JUEYI · JOY<br/><span>CURIOUS BY NATURE</span></div>
+</div>
+<div class="hero-index">01 — 04</div>
+</section>
+<section class="intro-strip">
+<p>TECHNOLOGY WITH PURPOSE.</p>
+<p>PEOPLE AT THE CENTRE.</p>
+<p>ALWAYS IN PROGRESS.</p>
+</section>
+<section class="section about-section" id="about">
+<div class="section-heading">
+<p class="eyebrow">01 / PERSONAL PROFILING</p>
+<h2>A little <em>about me.</em></h2>
+</div>
+<div class="about-grid">
+<div class="about-main">
+<p>我在香港教育大学学习，具软件工程背景，掌握基础编程与数据操作，并用 AI 工具辅助编程与数据分析；参与过团队项目，尚缺独立负责完整产品落地的经验。</p>
+<p>相比纯技术实现，我更希望在用户需求、技术能力与产品价值的交汇处探索 AI 产品经理方向，尤其是生成式 AI 与智能体产品。</p>
+<p><strong>我的未来工作哲学：</strong>以人为中心理解问题，以技术创造价值，以数据和测试检验结果，并对产品影响保持责任感——成为连接用户、技术与商业目标的 AI 产品经理。</p>
+</div>
+<aside class="profile-card">
+<span class="small-label">PROFILE NOTES</span>
+<div class="profile-row"><span>EDUCATION</span><b>香港教育大学</b></div>
+<div class="profile-row"><span>BACKGROUND</span><b>软件工程</b></div>
+<div class="profile-row"><span>INTEREST</span><b>AI 产品 / 智能体</b></div>
+<div class="profile-row"><span>DIRECTION</span><b>AI 产品经理</b></div>
+<div class="profile-row"><span>PERSONAL VALUE</span><b>Curiosity &amp; Growth</b></div>
+<p class="profile-quote">“Stay curious, keep building, and learn by doing.”</p>
+</aside>
+</div>
+<div class="values-row">
+<div><span>01</span><b>技术好奇心</b><p>愿意理解新技术，并持续学习。</p></div>
+<div><span>02</span><b>用户视角</b><p>关注技术是否真正回应人的需求。</p></div>
+<div><span>03</span><b>实践导向</b><p>通过项目、测试与复盘积累经验。</p></div>
+</div>
+</section>
+<section class="section technology-section" id="technology">
+<div class="section-heading">
+<p class="eyebrow">02 / DEEP-DIVE &amp; WORK TRANSFORMATION</p>
+<h2>When AI changes<br/><em>the way we work.</em></h2>
+</div>
+<div class="feature-intro">
+<p class="lead">我选择生成式 AI 作为观察未来工作的切入点，并聚焦教育科技行业。</p>
+<p>生成式 AI 正从内容生成工具，变为参与知识工作流程的协作系统：可辅助整理信息、生成初稿与分析，但输出质量、任务边界与责任归属仍需人判断。UNESCO（2023）强调教育场景中的人类主体性、隐私与持续验证；自动化研究也表明，技术对就业的影响受经济、组织与社会关系共同塑造（<a href="https://doi.org/10.54675/EWZM9535" rel="noopener" target="_blank">Miao &amp; Holmes, 2023</a>; <a href="https://doi.org/10.1111/ntwe.12240" rel="noopener" target="_blank">Howcroft &amp; Taylor, 2023</a>）。</p>
+</div>
+<div class="insight-grid">
+<article class="insight-card">
+<span class="card-no">A / WORKFLOW</span><h3>工作流程重组</h3>
+<p>内容整理与草稿制作可由 AI 辅助；人集中于需求定义、判断、审核与结果负责。</p>
+</article>
+<article class="insight-card">
+<span class="card-no">B / EMPLOYMENT</span><h3>岗位任务变化</h3>
+<p>岗位未必整体消失，但内部任务会重新分配，各角色需学习与 AI 协作。</p>
+</article>
+<article class="insight-card">
+<span class="card-no">C / SKILLS</span><h3>技能组合变化</h3>
+<p>AI 与数据素养需与沟通、创造力、批判性思维和同理心结合。</p>
+</article>
+</div>
+<div class="case-block">
+<div class="case-label">INDUSTRY CASE 01</div>
+<div class="case-content">
+<h3>Khan Academy <em>· Khanmigo</em></h3>
+<p>Khanmigo 定位为面向学生的 AI 辅导工具与教师教学助理；其 2024–2025 年报报告了全球使用情况，但用户规模不等于学习成效，教师仍需判断输出是否准确、适龄（Khan Academy, 2025）。</p>
+<p class="case-caution">批判性观察：工具被使用不等于学习成效提升，使用与成效需分别评估。</p>
+</div>
+</div>
+<div class="case-block">
+<div class="case-label">INDUSTRY CASE 02</div>
+<div class="case-content">
+<h3>Duolingo Max <em>· GPT-4</em></h3>
+<p>Duolingo Max 将 GPT-4 用于 Roleplay 等功能，并表示团队会持续审查 AI 生成内容——产品工作因此还包括交互设计、内容审核与错误反馈机制（Duolingo, 2023）。</p>
+<p class="case-caution">批判性观察：企业效率描述属自述，不宜直接外推。</p>
+</div>
+</div>
+<div class="employment-block">
+<div class="case-label">2.4 / EMPLOYMENT PATTERNS</div>
+<div class="employment-copy">
+<h3>雇佣形态：走向人机协作</h3>
+<p>生成式 AI 对雇佣形态的影响，更可能是先改变岗位内部的任务分配：AI 辅助资料整理、初稿与常规归纳，员工集中于教学判断、产品决策与质量审核（<a href="https://doi.org/10.1111/ntwe.12240" rel="noopener" target="_blank">Howcroft &amp; Taylor, 2023</a>; <a href="https://doi.org/10.1016/j.techsoc.2022.102086" rel="noopener" target="_blank">Kolade &amp; Owoseni, 2022</a>）。部分任务或由跨职能团队以项目形式完成，但“全员零工化”为时尚早；再培训与可持续人力资源管理应纳入转型安排（<a href="https://doi.org/10.1016/j.jik.2023.100353" rel="noopener" target="_blank">Dabić et al., 2023</a>）。</p>
+</div>
+</div>
+<div class="skills-insight">
+<div class="skills-insight-heading">
+<p class="eyebrow">SKILLS SHIFT / CONCEPTUAL RADAR</p>
+<h3>AI 处理更多任务，人的关键能力不可替代。</h3>
+<p>以下为教育科技场景的定性示意：AI 素养与工具整合可提升效率；专业判断、沟通协作与伦理责任是人必须持续发展的能力。</p>
+</div>
+<div class="radar-card">
+<svg aria-label="教育科技行业生成式AI时代技能重心雷达图" class="radar-chart" role="img" viewbox="0 0 520 390">
+<g class="radar-grid">
+<polygon points="260,45 395,143 343,302 177,302 125,143"></polygon>
+<polygon points="260,84 368,162 326,270 194,270 152,162"></polygon>
+<polygon points="260,123 341,182 309,238 211,238 179,182"></polygon>
+<polygon points="260,162 314,201 292,206 228,206 206,201"></polygon>
+<line x1="260" x2="260" y1="195" y2="45"></line>
+<line x1="260" x2="395" y1="195" y2="143"></line>
+<line x1="260" x2="343" y1="195" y2="302"></line>
+<line x1="260" x2="177" y1="195" y2="302"></line>
+<line x1="260" x2="125" y1="195" y2="143"></line>
+</g>
+<polygon class="radar-area radar-ai" points="260,75 365,155 300,247 206,265 179,164"></polygon>
+<polygon class="radar-area radar-human" points="260,55 386,146 333,288 180,298 132,140"></polygon>
+<g class="radar-labels">
+<text text-anchor="middle" x="260" y="25">AI 与数据素养</text>
+<text text-anchor="start" x="418" y="140">工具整合</text>
+<text text-anchor="middle" x="354" y="330">专业判断</text>
+<text text-anchor="middle" x="166" y="330">沟通协作</text>
+<text text-anchor="end" x="100" y="140">伦理与责任</text>
+</g>
+</svg>
+<div class="radar-legend">
+<span><i class="legend-ai"></i> AI 可辅助强化的能力</span>
+<span><i class="legend-human"></i> 人类需要持续发展的能力</span>
+</div>
+</div>
+</div>
+<div class="industry-skill-matrix">
+<p class="eyebrow">ROLE-BASED SKILLS / EDUCATION TECHNOLOGY</p>
+<h3>行业岗位的技能变化</h3>
+<div class="skill-table-wrap">
+<table class="skill-table">
+<thead><tr><th>岗位</th><th>AI 可辅助任务</th><th>人类关键能力</th></tr></thead>
+<tbody>
+<tr><td>教师</td><td>练习草拟、学习解释</td><td>教学判断、同理心、学生指导</td></tr>
+<tr><td>教学设计师</td><td>活动初稿、材料整理</td><td>课程设计、创造力、学习评估</td></tr>
+<tr><td>AI 产品经理</td><td>反馈归纳、原型辅助</td><td>需求分析、产品判断、跨团队沟通</td></tr>
+<tr><td>AI 工程师</td><td>代码辅助、测试用例草拟</td><td>系统设计、模型评估、质量控制</td></tr>
+</tbody>
+</table>
+</div>
+<p class="radar-caption">该表为基于案例与任务分析的岗位框架，非统一岗位说明。</p>
+</div>
+<div class="theory-lens">
+<p class="eyebrow">HISTORICAL &amp; THEORETICAL LENS</p>
+<h3>从工业革命到生成式 AI</h3>
+<p>把生成式 AI 放进工业革命脉络：机械化、电气化、计算机先后改变生产与协作方式，生成式 AI 则进一步进入知识工作；技术不会自动带来更好结果，组织仍需重设任务、培训与责任制度。以 Christensen 的视角看，Khanmigo 更像对既有教学流程的增强重组，是否构成颠覆仍需长期证据。</p>
+</div>
+<div class="global-demographic">
+<p class="eyebrow">GLOBALISATION &amp; DEMOGRAPHIC CHANGE</p>
+<h3>全球化与人口结构的影响</h3>
+<p>教育科技产品天然跨地域服务多语言学习者：生成式 AI 降低内容草拟、翻译与本地化门槛，或扩大分布式协作；但课程标准、文化语境与监管仍需当地人才把关。人口方面，部分地区教师供给不足，AI 可承接重复性备课，却替代不了教师的关系建立与专业判断；香港少子化或推动差异化学习支持与数字化服务——此判断需官方统计验证。</p>
+</div>
+<div class="visual-gallery">
+<div class="gallery-heading"><div><p class="eyebrow">VISUAL ARTIFACTS</p><h3>Ideas, made visible.</h3></div><span>01 — 06</span></div>
+<div class="visual-grid">
+<figure><img alt="生成式AI工作流程重构图" src="assets/visual-01.png"/><figcaption><b>01</b> AI 工作流程重构图</figcaption></figure>
+<figure><img alt="AI产品经理能力图谱" src="assets/visual-02.png"/><figcaption><b>02</b> AI 产品经理能力图谱</figcaption></figure>
+<figure><img alt="快乐教育平台架构图" src="assets/visual-03.png"/><figcaption><b>03</b> 快乐教育产品架构图</figcaption></figure>
+<figure><img alt="人机平衡型工作机制" src="assets/visual-04.png"/><figcaption><b>04</b> 人机平衡型工作机制</figcaption></figure>
+<figure><img alt="个人能力现状与成长重点" src="assets/visual-05.png"/><figcaption><b>05</b> 个人能力与成长重点</figcaption></figure>
+<figure><img alt="未来24个月职业路线图" src="assets/visual-06.png"/><figcaption><b>06</b> 未来 24 个月职业路线图</figcaption></figure>
+</div>
+</div>
+</section>
+<section class="section workplace-section" id="workplace">
+<div class="section-heading">
+<p class="eyebrow">03 / WORKPLACE &amp; WELL-BEING</p>
+<h2>Making work<br/><em>more human.</em></h2>
+</div>
+<div class="workplace-intro">
+<p class="lead">技术转型不能只追求效率，也需照顾员工心理健康与归属感；未来工作研究指出，数字化转型需考虑员工安全、健康与福祉（<a href="https://doi.org/10.1002/ajim.23183" rel="noopener" target="_blank">Tamers et al., 2020</a>）。</p>
+<p>当 AI 进入日常工作，员工可能面对角色不确定、技能焦虑与持续在线压力；以人为中心的场所应让技术承担合适任务，让人保有判断权、参与感与成长空间。</p>
+</div>
+<div class="mechanism">
+<div class="mechanism-title"><span>PROPOSED DESIGN</span><h3>Human–AI Balanced Workplace</h3><p>人机平衡型工作机制｜概念设计方案</p></div>
+<div class="mechanism-list">
+<article><span>01</span><div><h4>清晰的任务与责任边界</h4><p>明确 AI 与员工各自的任务与责任边界，减少角色模糊。</p></div></article>
+<article><span>02</span><div><h4>专注时间与合理弹性</h4><p>设置专注时段与非工作时间沟通规则。</p></div></article>
+<article><span>03</span><div><h4>团队连接与心理支持</h4><p>以分享、同伴支持与导师机制，降低技术变化的孤立感。</p></div></article>
+<article><span>04</span><div><h4>技能成长与贡献认可</h4><p>提供 AI 培训与实践机会，认可专业判断与协作贡献。</p></div></article>
+</div>
+</div>
+<div class="design-thinking">
+<p class="eyebrow">DESIGN THINKING / FROM INSIGHT TO PROPOSAL</p>
+<h3>从员工痛点出发</h3>
+<div class="design-steps">
+<article><span>01 · EMPATHISE</span><h4>理解员工</h4><p>识别技能焦虑、角色模糊与持续在线压力。</p></article>
+<article><span>02 · DEFINE</span><h4>定义问题</h4><p>如何在引入 AI 提效的同时，保留员工自主判断、心理安全感与归属？</p></article>
+<article><span>03 · IDEATE</span><h4>构思机制</h4><p>提出任务责任透明、专注时间、团队支持与技能成长四项机制。</p></article>
+<article><span>04 · PROTOTYPE</span><h4>形成原型</h4><p>工作约定、AI 使用指引、反馈会议与培训计划。</p></article>
+<article><span>05 · TEST</span><h4>规划验证</h4><p>访谈、问卷与试点前后比较，观察压力感与归属感。</p></article>
+</div>
+</div>
+<div class="wellbeing-evidence">
+<p class="eyebrow">EVIDENCE &amp; FRAMEWORK / LECTURE 7</p>
+<h3>福祉证据与机制设计</h3>
+<p>Lecture 7 引用的三项美国调查：76% 的员工曾出现心理健康症状、84% 认为工作场所条件曾导致心理挑战（Mind Share Partners, 2021）；81% 求职时寻找支持心理健康的雇主（APA, 2022）。核对：<a href="https://www.hhs.gov/surgeongeneral/reports-and-publications/workplace-well-being/index.html" rel="noopener" target="_blank">U.S. Surgeon General 汇总页</a>；<a href="https://www.mindsharepartners.org/mentalhealthatworkreport-2021" rel="noopener" target="_blank">Mind Share Partners 2021</a>；<a href="https://www.apa.org/pubs/reports/work-well-being/2022-mental-health-support" rel="noopener" target="_blank">APA 2022</a></p><p class="evidence-method-note">口径说明：76%/84% 来自 Mind Share Partners（2021）调查；APA（2022）为 Harris Poll 在线调查（样本 2,016）。均为跨行业数据。</p>
+<div class="framework-map"><div><b>防止伤害</b><span>心理与身体安全、合理休息、保密且可获得的心理健康支持</span></div><div><b>连接与社区</b><span>包容文化、可信赖关系、同伴支持与团队协作</span></div><div><b>工作与生活和谐</b><span>工作自主权、可预测安排、尊重非工作时间</span></div><div><b>在工作中感受到被重视</b><span>员工参与决策、认可贡献、连接个人工作与组织使命</span></div><div><b>成长机会</b><span>高质量培训、导师指导、清晰发展路径与双向反馈</span></div></div>
+<p class="radar-caption">五要素以员工声音与公平性为核心。来源：U.S. Surgeon General（2022）。</p>
+</div>
+<div class="change-management">
+<p class="eyebrow">CHANGE MANAGEMENT / LECTURE 8</p>
+<h3>变革阻力与推行策略</h3>
+<p>从文化冰山模型看，组织表层支持 AI 创新，深层却可能担忧岗位被替代与绩效被监控。推行应让员工共同识别痛点、小范围试点、公开数据边界并按反馈调整，让员工看到 AI 是辅助而非隐性裁员。</p>
+</div>
+<div class="evaluation">
+<p class="eyebrow">HOW TO EVALUATE</p>
+<h3>效率之外，也衡量人的体验。</h3>
+<div class="metric-row"><span>工作质量</span><span>返工率 · 任务完成质量</span></div>
+<div class="metric-row"><span>员工福祉</span><span>压力反馈 · 满意度 · 工作边界</span></div>
+<div class="metric-row"><span>团队归属</span><span>参与度 · 同伴支持 · 反馈质量</span></div>
+<div class="metric-row"><span>持续成长</span><span>培训参与 · 技能提升 · 内部分享</span></div>
+</div>
+<p class="disclaimer">说明：以上为概念方案，测试阶段为拟议计划，尚未实测。</p>
+</section>
+<section class="section project-section" id="project">
+<div class="section-heading">
+<p class="eyebrow">SELECTED PROJECT / AI &amp; EDUCATION</p>
+<h2>Building with <em>purpose.</em></h2>
+</div>
+<div class="project-hero">
+<div class="project-number">PROJECT<br/>01</div>
+<div><p class="eyebrow">AI AGENT · EDTECH · PRODUCT DESIGN</p><h3>快乐教育<br/><em>Happy Education</em></h3><p>面向小学教师的游戏化教学活动设计与学习支持平台。</p></div>
+</div>
+<div class="project-body">
+<div>
+<h4>PROJECT OVERVIEW</h4>
+<p>教师输入教学目标，系统辅助生成活动草稿，经教师审核后发布；学生完成语文、数学、英语任务，系统记录表现，帮助教师掌握薄弱环节。</p>
+<p>项目尝试把 AI Agent 能力嵌入教学工作流程，让技术成为备课与学情分析的辅助，而非替代教学判断。</p>
+</div>
+<div class="contribution-card">
+<span class="small-label">MY CONTRIBUTION</span>
+<ul>
+<li>Agent 设计与功能规划</li>
+<li>需求分析与产品构思</li>
+<li>前端页面设计</li>
+<li>AI 模型接入</li>
+<li>系统测试与测评</li>
+<li>项目汇报与文档整理</li>
+</ul>
+</div>
+</div>
+<div class="project-reflection">
+<p class="eyebrow">WHAT I LEARNED</p>
+<p>这段实践让我认识到，AI 产品设计不只是接入模型：关键是理解用户情境、划分 AI 承担的任务，并让用户能检查和修正输出；教师审核机制也印证教育场景的专业责任。</p>
+<p>我也看到自己在用户研究、指标设计与独立交付上的不足，未来希望做出经过用户验证的产品。</p>
+</div>
+<div class="project-video-evidence">
+<p class="eyebrow">PROJECT EVIDENCE / VIDEO DEMONSTRATIONS</p>
+<h3>从产品构想到实际交互。</h3>
+<div class="video-grid">
+<figure>
+<video controls="" poster="assets/visual-03.png" preload="metadata">
+<source src="assets/happy-education-overview.mp4" type="video/mp4"/>
+              当前浏览器不支持视频播放。
+            </video>
+<figcaption><b>01</b> 快乐教育产品介绍与教学场景</figcaption>
+</figure>
+<figure>
+<video controls="" poster="assets/visual-03.png" preload="metadata">
+<source src="assets/happy-education-demo.mp4" type="video/mp4"/>
+              当前浏览器不支持视频播放。
+            </video>
+<figcaption><b>02</b> 教学活动生成与学生学习任务演示</figcaption>
+</figure>
+</div>
+</div>
+<a class="button-link" href="https://快乐教育.atsoftware.link" rel="noopener" target="_blank">VISIT PROJECT WEBSITE ↗</a>
+<p class="small-note">项目为团队合作成果；以上为本人确认承担的工作内容。</p>
+</section>
+<section class="section journey-section" id="journey">
+<div class="section-heading">
+<p class="eyebrow">04 / REFLECTIVE LEARNING JOURNEY</p>
+<h2>Growing through<br/><em>new perspectives.</em></h2>
+</div>
+<div class="reflection-model">
+<p class="eyebrow">STRUCTURED REFLECTION / ROLFE MODEL</p>
+<h3>What? · So What? · Now What?</h3>
+</div>
+<div class="reflection-text">
+<h4>WHAT?｜我经历了什么</h4>
+<p>Lecture 3 的敏捷开发游戏是我的第一个转折点：限时组队中，我直观体会到沟通、分工与及时调整的影响；课程初期，我对 AI 取代岗位有些担忧。</p>
+<p>第二个转折来自快乐教育项目：参与 Agent 设计、模型接入、前端与测试后，我才发现 AI 功能并非孤立——要结合场景设计、经界面让用户理解，也要靠测试检验。</p>
+<h4>SO WHAT?｜这些经历改变了我什么认识</h4>
+<p>我对 AI 与就业的看法，从“会不会取代某个岗位”转向“哪些任务可交给 AI、哪些判断必须由人承担”；人机协作和团队协作一样，需要明确目标与持续检查。</p>
+<p>Agent 能提供智能支持，但团队仍要理解需求、规划功能、处理接入与测试——AI 产品的价值取决于它是否融入工作流程、回应用户需要，并有适当的人工判断与质量控制。这也让我重新定位方向：我希望成为连接用户需求与技术实现的 AI 产品经理。</p>
+<h4>NOW WHAT?｜接下来我准备怎么做</h4>
+<p>结合自评，我在 AI/Agent 实践与产品设计上有项目经验，但技术理解、数据分析、用户研究与项目管理仍需加强。未来 1–2 年，我先巩固 Python、SQL、API 与生成式 AI 基础，再独立完成一个 AI 产品项目。</p>
+<p>实践中我会记录用户反馈、测试结果与调整原因，通过复盘转化为独立落地的能力。</p>
+</div>
+<div class="personal-radar-section">
+<div class="personal-radar-intro">
+<p class="eyebrow">PERSONAL SKILLS / SELF-ASSESSMENT</p>
+<h3>从当前能力到目标能力</h3>
+<p>当前分数为我的自我评估；目标分数为结合未来方向的建议值，仅作成长参照。</p>
+</div>
+<div class="personal-radar-grid">
+<article class="personal-radar-card">
+<p class="radar-card-kicker">01 / CURRENT PROFILE</p>
+<h4>当前能力画像</h4>
+<p class="radar-scoreline">当前平均自评 <strong>2.33 / 5</strong></p>
+<div class="radar-card-chart"><svg aria-label="Joy 当前六项能力自评雷达图，分数为2、3、2、3、2、2" class="radar-chart radar-six" role="img" viewbox="0 0 520 430"><g class="radar-grid"><polygon points="260.0,178.6 282.9,191.8 282.9,218.2 260.0,231.4 237.1,218.2 237.1,191.8"></polygon><polygon points="260.0,152.2 305.7,178.6 305.7,231.4 260.0,257.8 214.3,231.4 214.3,178.6"></polygon><polygon points="260.0,125.8 328.6,165.4 328.6,244.6 260.0,284.2 191.4,244.6 191.4,165.4"></polygon><polygon points="260.0,99.4 351.5,152.2 351.5,257.8 260.0,310.6 168.5,257.8 168.5,152.2"></polygon><polygon points="260.0,73.0 374.3,139.0 374.3,271.0 260.0,337.0 145.7,271.0 145.7,139.0"></polygon><line x1="260" x2="260.0" y1="205" y2="73.0"></line><line x1="260" x2="374.3" y1="205" y2="139.0"></line><line x1="260" x2="374.3" y1="205" y2="271.0"></line><line x1="260" x2="260.0" y1="205" y2="337.0"></line><line x1="260" x2="145.7" y1="205" y2="271.0"></line><line x1="260" x2="145.7" y1="205" y2="139.0"></line></g><polygon class="radar-area radar-primary" points="260.0,152.2 328.6,165.4 305.7,231.4 260.0,284.2 214.3,231.4 214.3,178.6"></polygon><circle class="primary-dot" cx="260.0" cy="152.2" r="4"></circle><circle class="primary-dot" cx="328.6" cy="165.4" r="4"></circle><circle class="primary-dot" cx="305.7" cy="231.4" r="4"></circle><circle class="primary-dot" cx="260.0" cy="284.2" r="4"></circle><circle class="primary-dot" cx="214.3" cy="231.4" r="4"></circle><circle class="primary-dot" cx="214.3" cy="178.6" r="4"></circle><text text-anchor="middle" x="260.0" y="35.0">技术理解</text><text text-anchor="start" x="412.2" y="125.5">AI / Agent实践</text><text text-anchor="start" x="406.2" y="300.5">数据分析</text><text text-anchor="middle" x="260.0" y="386.0">产品设计与需求分析</text><text text-anchor="end" x="111.8" y="300.5">用户研究与体验设计</text><text text-anchor="end" x="107.8" y="125.5">项目管理与交付</text><text class="radar-center-text" text-anchor="middle" x="260" y="210">当前能力</text></svg></div>
+<p class="radar-caption">相对优势：AI/Agent 实践、产品设计（3/5）。</p>
+</article>
+<article class="personal-radar-card">
+<p class="radar-card-kicker">02 / 12–24 MONTHS GOAL</p>
+<h4>未来目标能力</h4>
+<p class="radar-scoreline">建议目标平均值 <strong>4.17 / 5</strong></p>
+<div class="radar-card-chart"><svg aria-label="Joy 未来12至24个月建议目标能力雷达图，分数为4、4、4、5、4、4" class="radar-chart radar-six" role="img" viewbox="0 0 520 430"><g class="radar-grid"><polygon points="260.0,178.6 282.9,191.8 282.9,218.2 260.0,231.4 237.1,218.2 237.1,191.8"></polygon><polygon points="260.0,152.2 305.7,178.6 305.7,231.4 260.0,257.8 214.3,231.4 214.3,178.6"></polygon><polygon points="260.0,125.8 328.6,165.4 328.6,244.6 260.0,284.2 191.4,244.6 191.4,165.4"></polygon><polygon points="260.0,99.4 351.5,152.2 351.5,257.8 260.0,310.6 168.5,257.8 168.5,152.2"></polygon><polygon points="260.0,73.0 374.3,139.0 374.3,271.0 260.0,337.0 145.7,271.0 145.7,139.0"></polygon><line x1="260" x2="260.0" y1="205" y2="73.0"></line><line x1="260" x2="374.3" y1="205" y2="139.0"></line><line x1="260" x2="374.3" y1="205" y2="271.0"></line><line x1="260" x2="260.0" y1="205" y2="337.0"></line><line x1="260" x2="145.7" y1="205" y2="271.0"></line><line x1="260" x2="145.7" y1="205" y2="139.0"></line></g><polygon class="radar-area radar-primary" points="260.0,99.4 351.5,152.2 351.5,257.8 260.0,337.0 168.5,257.8 168.5,152.2"></polygon><circle class="primary-dot" cx="260.0" cy="99.4" r="4"></circle><circle class="primary-dot" cx="351.5" cy="152.2" r="4"></circle><circle class="primary-dot" cx="351.5" cy="257.8" r="4"></circle><circle class="primary-dot" cx="260.0" cy="337.0" r="4"></circle><circle class="primary-dot" cx="168.5" cy="257.8" r="4"></circle><circle class="primary-dot" cx="168.5" cy="152.2" r="4"></circle><text text-anchor="middle" x="260.0" y="35.0">技术理解</text><text text-anchor="start" x="412.2" y="125.5">AI / Agent实践</text><text text-anchor="start" x="406.2" y="300.5">数据分析</text><text text-anchor="middle" x="260.0" y="386.0">产品设计与需求分析</text><text text-anchor="end" x="111.8" y="300.5">用户研究与体验设计</text><text text-anchor="end" x="107.8" y="125.5">项目管理与交付</text><text class="radar-center-text" text-anchor="middle" x="260" y="210">目标能力</text></svg></div>
+<p class="radar-caption">建议重点：技术、数据基础与独立负责产品模块的能力。</p>
+</article>
+<article class="personal-radar-card personal-radar-wide">
+<p class="radar-card-kicker">03 / SKILL GAP ANALYSIS</p>
+<h4>当前能力与目标差距</h4>
+<div class="radar-gap-layout">
+<div class="radar-card-chart"><svg aria-label="Joy 当前能力与未来目标能力对比雷达图" class="radar-chart radar-six" role="img" viewbox="0 0 520 430"><g class="radar-grid"><polygon points="260.0,178.6 282.9,191.8 282.9,218.2 260.0,231.4 237.1,218.2 237.1,191.8"></polygon><polygon points="260.0,152.2 305.7,178.6 305.7,231.4 260.0,257.8 214.3,231.4 214.3,178.6"></polygon><polygon points="260.0,125.8 328.6,165.4 328.6,244.6 260.0,284.2 191.4,244.6 191.4,165.4"></polygon><polygon points="260.0,99.4 351.5,152.2 351.5,257.8 260.0,310.6 168.5,257.8 168.5,152.2"></polygon><polygon points="260.0,73.0 374.3,139.0 374.3,271.0 260.0,337.0 145.7,271.0 145.7,139.0"></polygon><line x1="260" x2="260.0" y1="205" y2="73.0"></line><line x1="260" x2="374.3" y1="205" y2="139.0"></line><line x1="260" x2="374.3" y1="205" y2="271.0"></line><line x1="260" x2="260.0" y1="205" y2="337.0"></line><line x1="260" x2="145.7" y1="205" y2="271.0"></line><line x1="260" x2="145.7" y1="205" y2="139.0"></line></g><polygon class="radar-area radar-compare" points="260.0,99.4 351.5,152.2 351.5,257.8 260.0,337.0 168.5,257.8 168.5,152.2"></polygon><polygon class="radar-area radar-primary" points="260.0,152.2 328.6,165.4 305.7,231.4 260.0,284.2 214.3,231.4 214.3,178.6"></polygon><circle class="compare-dot" cx="260.0" cy="99.4" r="4"></circle><circle class="compare-dot" cx="351.5" cy="152.2" r="4"></circle><circle class="compare-dot" cx="351.5" cy="257.8" r="4"></circle><circle class="compare-dot" cx="260.0" cy="337.0" r="4"></circle><circle class="compare-dot" cx="168.5" cy="257.8" r="4"></circle><circle class="compare-dot" cx="168.5" cy="152.2" r="4"></circle><circle class="primary-dot" cx="260.0" cy="152.2" r="4"></circle><circle class="primary-dot" cx="328.6" cy="165.4" r="4"></circle><circle class="primary-dot" cx="305.7" cy="231.4" r="4"></circle><circle class="primary-dot" cx="260.0" cy="284.2" r="4"></circle><circle class="primary-dot" cx="214.3" cy="231.4" r="4"></circle><circle class="primary-dot" cx="214.3" cy="178.6" r="4"></circle><text text-anchor="middle" x="260.0" y="35.0">技术理解</text><text text-anchor="start" x="412.2" y="125.5">AI / Agent实践</text><text text-anchor="start" x="406.2" y="300.5">数据分析</text><text text-anchor="middle" x="260.0" y="386.0">产品设计与需求分析</text><text text-anchor="end" x="111.8" y="300.5">用户研究与体验设计</text><text text-anchor="end" x="107.8" y="125.5">项目管理与交付</text><text class="radar-center-text" text-anchor="middle" x="260" y="210">当前 vs 目标</text></svg></div>
+<div class="radar-gap-copy">
+<p><span class="gap-key current-key"></span> 当前自评　<span class="gap-key target-key"></span> 建议目标</p>
+<ul class="gap-list">
+<li><b>技术理解</b><span>2 → 4</span><em>+2</em></li>
+<li><b>AI / Agent实践</b><span>3 → 4</span><em>+1</em></li>
+<li><b>数据分析</b><span>2 → 4</span><em>+2</em></li>
+<li><b>产品设计与需求分析</b><span>3 → 5</span><em>+2</em></li>
+<li><b>用户研究与体验设计</b><span>2 → 4</span><em>+2</em></li>
+<li><b>项目管理与交付</b><span>2 → 4</span><em>+2</em></li>
+</ul>
+</div>
+</div>
+<p class="radar-caption">差距 = 目标 − 当前自评，仅为成长方向。</p>
+</article>
+</div>
+</div>
+<div class="roadmap">
+<p class="eyebrow">MY NEXT 24 MONTHS</p>
+<h3>A practical path forward.</h3>
+<div class="roadmap-item"><span>0—6 MONTHS</span><div><h4>Strengthen the foundations</h4><p>深入学习 LLM、Agent、API 与模型评估，巩固 Python、SQL 与数据分析。</p><p><strong>衡量成果：</strong>1 份 PRD、1 个可演示 Agent 原型、1 份模型测试记录。</p></div></div>
+<div class="roadmap-item"><span>6—12 MONTHS</span><div><h4>Build an end-to-end product</h4><p>独立主导一个小型 AI 产品项目，覆盖调研、需求、原型到迭代。</p><p><strong>衡量成果：</strong>5 次用户访谈、1 份需求文档、1 个可测试原型、2 轮迭代。</p></div></div>
+<div class="roadmap-item"><span>12—24 MONTHS</span><div><h4>Grow through real product work</h4><p>进入 AI 产品岗位，参与功能规划、数据分析与跨部门协作，逐步负责完整模块。</p><p><strong>衡量成果：</strong>独立负责 1 个功能模块，形成上线复盘与指标分析。</p></div></div>
+</div>
+<div class="closing-note"><p>“I don’t need to know everything today.<br/><em>I just need to keep learning, building, and moving forward.</em>”</p></div>
+</section>
+<section class="section references-section" id="references">
+<div class="section-heading">
+<p class="eyebrow">SOURCES &amp; ACADEMIC INTEGRITY</p>
+<h2>Notes &amp; <em>references.</em></h2>
+</div>
+<ol class="references"><li>American Psychological Association. (2022). <i>Workers appreciate and seek mental health support in the workplace: APA’s 2022 Work and Well-being Survey results.</i><a href="https://www.apa.org/pubs/reports/work-well-being/2022-mental-health-support" rel="noopener" target="_blank">https://www.apa.org/pubs/reports/work-well-being/2022-mental-health-support</a></li><li>Dabić, M., Maley, J. F., Švarc, J., &amp; Poček, J. (2023). <i>Future of digital work: Challenges for sustainable human resources management.</i> Journal of Innovation &amp; Knowledge, 8(2), Article 100353. <a href="https://doi.org/10.1016/j.jik.2023.100353" rel="noopener" target="_blank">https://doi.org/10.1016/j.jik.2023.100353</a></li><li>Duolingo. (2023, March 14). <i>Duolingo Max uses OpenAI’s GPT-4 for new learning features.</i><a href="https://blog.duolingo.com/duolingo-max/" rel="noopener" target="_blank">https://blog.duolingo.com/duolingo-max/</a></li><li>Howcroft, D., &amp; Taylor, P. (2023). <i>Automation and the future of work: A social shaping of technology approach.</i> New Technology, Work and Employment, 38(2), 351–370. <a href="https://doi.org/10.1111/ntwe.12240" rel="noopener" target="_blank">https://doi.org/10.1111/ntwe.12240</a></li><li>Khan Academy. (2025). <i>Annual report: School year 2024–2025.</i><a href="https://annualreport.khanacademy.org/" rel="noopener" target="_blank">https://annualreport.khanacademy.org/</a></li><li>Kolade, O., &amp; Owoseni, A. (2022). <i>Employment 5.0: The work of the future and the future of work.</i> Technology in Society, 71, Article 102086. <a href="https://doi.org/10.1016/j.techsoc.2022.102086" rel="noopener" target="_blank">https://doi.org/10.1016/j.techsoc.2022.102086</a></li><li>Miao, F., &amp; Holmes, W. (2023). <i>Guidance for generative AI in education and research.</i> UNESCO. <a href="https://doi.org/10.54675/EWZM9535" rel="noopener" target="_blank">https://doi.org/10.54675/EWZM9535</a></li><li>Mind Share Partners. (2021). <i>2021 mental health at work report.</i><a href="https://www.mindsharepartners.org/mentalhealthatworkreport-2021" rel="noopener" target="_blank">https://www.mindsharepartners.org/mentalhealthatworkreport-2021</a></li><li>Office of the U.S. Surgeon General. (2022). <i>The U.S. Surgeon General’s framework for workplace mental health &amp; well-being.</i> U.S. Department of Health and Human Services. <a href="https://www.hhs.gov/surgeongeneral/reports-and-publications/workplace-well-being/index.html" rel="noopener" target="_blank">https://www.hhs.gov/surgeongeneral/reports-and-publications/workplace-well-being/index.html</a></li><li>Tamers, S. L., Streit, J., Pana-Cryan, R., Ray, T., Syron, L., Flynn, M. A., Castillo, D., Roth, G., Geraci, C., Guerin, R., Schulte, P., Henn, S., Chang, C.-C., Felknor, S., &amp; Howard, J. (2020). <i>Envisioning the future of work to safeguard the safety, health, and well-being of the workforce: A perspective from the CDC’s National Institute for Occupational Safety and Health.</i> American Journal of Industrial Medicine, 63(12), 1065–1084. <a href="https://doi.org/10.1002/ajim.23183" rel="noopener" target="_blank">https://doi.org/10.1002/ajim.23183</a></li></ol>
+<div class="ai-statement">
+<span class="small-label">GENERATIVE AI USE STATEMENT</span>
+<p>本作品集使用 ChatGPT 辅助选题、结构规划、中文表达修改、图表构思与网页代码调试。AI 仅提供建议与协助原型，不替代真实项目，亦不作为个人经历的事实来源；个人信息均由本人提供并核对，未经核实的输出不作为学术证据。最终审核与提交责任由本人承担。</p>
+</div>
+</section>
+</main>
+<footer class="footer">
+<a class="brand" href="#home">joy<span>.</span></a>
+<p>LI JUEYI · JOY</p>
+<p>MADE WITH CURIOSITY &amp; CARE</p>
+<a class="back-top" href="#home">BACK TO TOP ↑</a>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
