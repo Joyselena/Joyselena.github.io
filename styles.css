@@ -12,57 +12,84 @@
 @media(max-width:650px){.framework-map{grid-template-columns:1fr}}
 
 
-/* Editorial refinements: balanced type scale, spacing and accessible links */
-:root{--ink:#302e29;--muted:#70695f;--accent:#a78d70;--paper:#f7f4ee}
-html{scroll-padding-top:92px}
-body{font-size:15.5px;line-height:1.82}
-p{max-width:78ch}
-.section{padding-top:96px;padding-bottom:96px}
-.section-heading{margin-bottom:42px}
-.eyebrow,.small-label{font-size:10px;letter-spacing:.16em}
-.public-url{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px;font-size:11px;color:#8a8074}
-.public-url span{font-size:9px;letter-spacing:.14em;color:#a28d71}
-.public-url a,.footer-url{color:#927a5c;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
-.portfolio-tools{max-width:1152px;margin:0 auto;padding:14px 10%;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:10px;letter-spacing:.1em;color:#8b806f}
-.portfolio-tools a{text-decoration:underline;text-underline-offset:3px;color:#806c53}
-.portfolio-tools button{margin-left:auto;border:1px solid #b9a995;background:transparent;color:#62584c;padding:9px 13px;font:inherit;letter-spacing:.1em;cursor:pointer}
-.portfolio-tools button:hover{background:#eae3d8}
-.hero-sub,.about-main p,.feature-intro p,.workplace-intro p,.reflection-text p{line-height:1.95}
-.case-content p,.theory-lens p,.global-demographic p,.wellbeing-evidence p,.change-management p{line-height:1.9}
-.theory-lens,.global-demographic,.wellbeing-evidence,.change-management{padding:1.65rem 1.8rem;margin:2rem 0}
-.theory-lens h3,.global-demographic h3,.wellbeing-evidence h3,.change-management h3{font-size:1.3rem}
-.references li{font-size:11.5px;line-height:1.75;padding:9px 0}
-.footer{gap:18px;flex-wrap:wrap}
-.footer-url{font-size:9px;letter-spacing:.08em}
+/* ===== Professional portfolio layout: applies after the untouched home page ===== */
+:root{--ink:#252a30;--muted:#56616d;--line:#e2e6e9;--paper:#ffffff;--soft:#f5f7f8;--accent:#9a7957}
+body{background:#f7f4ee;color:#302e29;font-family:"DM Sans","Noto Serif SC",sans-serif;font-size:15px;line-height:1.85}
+.section:not(.hero){max-width:1240px;margin:0 auto;padding:76px 7%;background:var(--paper);border-bottom:1px solid var(--line)}
+#about{border-radius:0 0 14px 14px;margin-top:24px}
+#technology,#workplace,#journey,#references{margin-top:22px;border-radius:14px}
+.technology-section{background:var(--paper);padding-left:7%;padding-right:7%;max-width:1240px}
+.section-heading{margin-bottom:30px}
+.section-heading .eyebrow,.eyebrow,.small-label{font-family:Arial,"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.06em;color:#75624f;font-weight:700}
+.section-heading h2{font-family:Arial,"Noto Sans SC","Microsoft YaHei",sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.25;color:#20262d}
+.section-heading h2{font-size:clamp(28px,3vw,38px);margin:10px 0 0}
+.section-heading h2 em{font-style:normal;color:inherit}
+.about-main p,.feature-intro p,.workplace-intro p,.reflection-text p,.project-body p,.project-reflection p,.case-block p,.employment-copy p,.reference-verification p,.ai-statement p{font-family:Arial,"Noto Sans SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.85;color:#3f4852}
+.lead{font-family:inherit!important;font-size:18px!important;color:#252a30!important}
+.profile-card,.insight-card,.case-block,.mechanism,.design-step,.wellbeing-evidence,.project-body,.project-reflection,.reflection-model,.personal-radar-panel,.roadmap-item,.references li,.ai-statement,.reference-verification{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 14px rgba(28,39,49,.045)}
+.profile-card{padding:26px}
+.profile-row{font-size:14px;border-color:var(--line)}
+.profile-row span{font-size:12px;color:#66717c}
+.profile-row b{font-size:14px;color:#27313a}
+.profile-quote{color:#80694f}
+.values-row{gap:18px;margin-top:38px;border-color:var(--line)}
+.values-row b{font-family:inherit;font-size:17px;font-weight:700}
+.values-row p{font-size:14px;color:#58636e}
+.feature-intro{gap:30px;margin-bottom:28px}
+.insight-grid{gap:16px}
+.insight-card{padding:22px;min-height:0}
+.insight-card h3,.case-block h3,.mechanism h3,.design-thinking h3,.project-body h3,.project-reflection h3,.personal-radar-panel h3,.roadmap h3{font-family:inherit;font-size:18px;font-weight:700;color:#26313b}
+.insight-card p,.case-block p,.mechanism p,.design-thinking p,.project-body p,.project-reflection p{font-size:15px;line-height:1.78;color:#46515c}
+.technology-section{background:#fff}
+.case-block{padding:24px;margin-top:18px}
+.case-block h3{margin-top:0}
+.case-block .case-label,.small-label{color:#80694f}
+.workplace-section{background:#fff}
+.workplace-intro{max-width:900px}
+.mechanism{padding:22px;margin:18px 0}
+.design-thinking{padding:24px;background:#f7f8f9;border-radius:12px;border:1px solid var(--line)}
+.design-steps{gap:14px}
+.design-steps>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+.wellbeing-evidence{padding:22px;margin-top:20px}
+.project-section{padding:24px 0 10px;margin:24px 0;background:transparent}
+.project-section .section-heading{margin-bottom:20px}
+.project-section .section-heading h2{font-size:28px}
+.project-hero h3{font-family:inherit;font-size:26px;font-weight:700}
+.project-body,.project-reflection{padding:24px;margin:16px 0}
+.project-video-evidence{margin:22px 0}
+.reflection-model{padding:20px;margin:18px 0}
+.reflection-text{max-width:980px}
+.reflection-text p{margin:0 0 14px}
+.personal-radar-section{margin:26px 0}
+.personal-radar-panel{padding:22px;margin:16px 0}
+.roadmap{margin-top:30px}
+.roadmap-item{padding:20px;margin:14px 0}
+.references{padding-left:22px}
+.references li{padding:14px 18px;margin:10px 0;font-size:14px;line-height:1.7;color:#3f4852}
+.references a{color:#765a3d;text-decoration:underline;text-underline-offset:3px}
+.reference-verification,.ai-statement{padding:22px;margin-top:20px}
+.ai-statement{background:#f7f8f9}
+.ai-statement p{margin-bottom:0}
+.section:not(.hero) img{max-width:100%;height:auto}
+.section:not(.hero) canvas{max-width:100%}
 @media(max-width:800px){
-  .section{padding:70px 7%}
-  .portfolio-tools{padding:14px 7%}
-  .portfolio-tools button{margin-left:0}
+ .section:not(.hero){padding:48px 6%;margin-top:14px}
+ .feature-intro,.about-grid{grid-template-columns:1fr;gap:20px}
+ .insight-grid,.values-row{grid-template-columns:1fr}
+ .section-heading h2{font-size:30px}
+ .about-main p,.feature-intro p,.workplace-intro p,.reflection-text p,.project-body p,.project-reflection p{font-size:15px}
 }
 @media print{
-  @page{size:A4;margin:16mm 15mm 17mm}
-  html,body{background:#fff!important;color:#24211d!important;font-size:10.5pt;line-height:1.65;scroll-behavior:auto}
-  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .topline{height:auto;padding:0 0 7mm;background:#fff}
-  .nav-wrap,.menu-toggle,.portfolio-tools button,.text-link,.back-top{display:none!important}
-  .portfolio-tools{padding:5mm 0 7mm;margin:0;max-width:none;border-bottom:1px solid #ddd;display:flex}
-  .section{max-width:none;padding:12mm 0!important;margin:0;break-inside:auto}
-  .hero{min-height:0;grid-template-columns:1.15fr .85fr;gap:8%;padding-top:10mm!important;padding-bottom:10mm!important;break-after:page}
-  .hero h1{font-size:35pt}
-  .hero-photo-wrap{max-width:65mm}
-  .photo-frame{box-shadow:none}
-  .intro-strip{padding:4mm 2mm;break-after:avoid}
-  .section-heading{margin-bottom:8mm}
-  .section-heading h2{font-size:29pt}
-  .technology-section,.project-section,.references-section,.workplace-section,.journey-section{background:#fff!important}
-  .case-block,.mechanism,.design-thinking,.theory-lens,.global-demographic,.wellbeing-evidence,.change-management,.roadmap,.profile-card,.insight-card,.visual-grid figure,.personal-radar-card,.ai-statement{break-inside:avoid}
-  .visual-grid{grid-template-columns:1fr 1fr;gap:7mm}
-  .visual-grid img{max-height:95mm;object-fit:contain}
-  .video-grid{grid-template-columns:1fr 1fr}
-  .video-grid video{max-height:65mm}
-  .references a{color:#5e503e;text-decoration:none}
-  a{overflow-wrap:anywhere}
-  .footer{background:#fff!important;color:#333;border-top:1px solid #ddd;padding:8mm 0}
-  .footer p,.footer-url{color:#62584c}
-  img,svg,video{max-width:100%}
+ .nav-wrap,.topline,.menu-toggle,.text-link{display:none!important}
+ body{background:#fff!important;color:#222!important}
+ .section:not(.hero){max-width:none;padding:28px 34px;margin:0;border:0;border-radius:0;break-inside:auto}
+ .hero{min-height:0;page-break-after:always}
+ .case-block,.insight-card,.mechanism,.project-body,.project-reflection,.reflection-model,.personal-radar-panel,.roadmap-item,.references li,.ai-statement{box-shadow:none;break-inside:avoid}
+ a{color:inherit;text-decoration:none}
 }
+
+.pilot-plan{background:#f7f8f9;border:1px solid var(--line);border-radius:12px;padding:22px;margin:20px 0}
+.pilot-plan h3{font-family:Arial,"Noto Sans SC",sans-serif;font-size:18px;color:#26313b;margin:0 0 12px}
+.pilot-plan ul{margin:0;padding-left:22px}
+.pilot-plan li{font-size:15px;line-height:1.8;color:#46515c;margin:8px 0}
+.pilot-plan strong{color:#29343e}
