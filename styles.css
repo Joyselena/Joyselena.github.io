@@ -157,66 +157,77 @@ p{max-width:78ch}
   a { overflow-wrap: anywhere; }
 }
 
+/* Accessibility pass v3: larger, darker typography across the whole portfolio */
+:root{
+  --ink:#25231f;
+  --muted:#514b43;
+  --accent:#8b6d4d;
+  --paper:#f7f4ee;
+}
+body{font-size:17px;line-height:1.85;color:#25231f}
+p,li{color:#48433c}
+.topline{font-size:11px;color:#5f574d}
+.nav a{font-size:12px;color:#484239;letter-spacing:.11em}
+.eyebrow,.small-label{font-size:12px;color:#765f45;letter-spacing:.13em}
+.hero-intro{font-size:21px;color:#302c26}
+.hero-sub{font-size:16px;color:#514a41}
+.text-link{font-size:12px;color:#514331}
+.intro-strip{font-size:12px;color:#51483d;letter-spacing:.13em}
+.about-main p,.feature-intro p,.workplace-intro p,.reflection-text p{font-size:16.5px;color:#403b34;line-height:1.9}
+.lead{font-size:22px!important;color:#29251f!important}
+.profile-row{font-size:14px;color:#302c26}
+.profile-row span{font-size:12px;color:#62584c}
+.profile-quote{font-size:19px;color:#725b40}
+.values-row span,.card-no,.case-label{font-size:12px;color:#765f45}
+.values-row b{font-size:19px;color:#29251f}
+.values-row p{font-size:15px;color:#4c463e}
+.insight-card h3{font-size:21px;color:#29251f}
+.insight-card p{font-size:15px;color:#484239;line-height:1.8}
+.case-content h3{font-size:30px;color:#29251f}
+.case-content p,.theory-lens p,.global-demographic p,.wellbeing-evidence p,.change-management p{font-size:16px;color:#403b34;line-height:1.85}
+.case-caution{color:#38332c;font-size:15px}
+.research-note p{font-size:17px;color:#39342d}
+.gallery-heading>span{font-size:12px;color:#665641}
+.visual-grid figcaption{font-size:14px;color:#403a32}
+.visual-grid figcaption b{color:#765b3d}
+.mechanism-title span{font-size:12px;color:#765f45}
+.mechanism-title h3{font-size:36px;color:#29251f}
+.mechanism-title p{font-size:15px;color:#514a41}
+.mechanism-list h4{font-size:19px;color:#29251f}
+.mechanism-list p{font-size:15px;color:#403a32;line-height:1.8}
+.metric-row{font-size:15px;color:#38332c}
+.metric-row span:first-child{font-size:16px;color:#29251f}
+.metric-row span:last-child{color:#51493f}
+.disclaimer,.small-note{font-size:13px;color:#5c5348}
+.project-number{font-size:19px;color:#765f45}
+.project-hero h3{font-size:38px;color:#29251f}
+.project-hero p:last-child,.project-body p,.project-reflection p{font-size:16px;color:#403a32;line-height:1.85}
+.project-body h4{font-size:12px;color:#765f45;letter-spacing:.13em}
+.contribution-card li{font-size:15px;color:#403a32}
+.button-link{font-size:12px;color:#40362a}
+.roadmap h3,.gallery-heading h3,.evaluation h3{color:#29251f}
+.roadmap-item>span{font-size:12px;color:#765f45}
+.roadmap-item h4{font-size:18px;color:#29251f}
+.roadmap-item p{font-size:15px;color:#403a32;line-height:1.8}
+.references li{font-size:14px;color:#403a32;line-height:1.8}
+.references a{color:#705333}
+.ai-statement p{font-size:15px;color:#403a32}
+.footer p,.back-top,.footer-url{font-size:12px;color:#e5ddd2}
+.portfolio-tools{font-size:12px;color:#51483d}
+.portfolio-tools a{color:#624b31}
 
-/* 2026-12 compact editorial refinement: unified Chinese hierarchy */
-:root{--ink:#302e29;--muted:#71695f;--sand:#eee8de;--paper:#f7f4ee;--accent:#a78d70}
-body{font-size:14px;line-height:1.72}
-.section{padding-top:76px;padding-bottom:76px}
-.hero{min-height:590px;padding-top:58px;padding-bottom:78px}
-.hero h1{font-size:clamp(42px,5.2vw,68px);line-height:1.2;margin:16px 0}
-.hero-intro{font-size:18px;line-height:1.75}
-.hero-sub{font-size:13px;line-height:1.75;margin:12px 0 22px}
-.intro-strip{padding:14px 5%;font-size:10px;letter-spacing:.08em}
-.section-heading{margin-bottom:34px}
-.section-heading h2{font-size:clamp(34px,4.2vw,52px);line-height:1.25;margin:8px 0}
-.eyebrow,.small-label{font-size:10px;letter-spacing:.08em}
-.about-grid{gap:6%}
-.about-main p,.feature-intro p,.workplace-intro p,.reflection-text p{font-size:13px;line-height:1.85;margin:0 0 13px}
-.lead{font-size:17px!important;line-height:1.8}
-.profile-card{padding:22px 24px}
-.profile-row{padding:10px 0}
-.values-row{margin-top:42px;gap:20px;padding-top:20px}
-.feature-intro{gap:6%;margin-bottom:30px}
-.insight-grid{gap:13px}
-.insight-card{padding:20px 21px;min-height:0}
-.insight-card h3{font-size:17px;margin:11px 0 6px}
-.insight-card p{font-size:12px;line-height:1.7;margin:0}
-.case-block{grid-template-columns:145px 1fr;gap:28px;padding:30px 0}
-.case-content h3{font-size:24px;margin-bottom:9px}
-.case-content p{font-size:12px;line-height:1.75;margin:8px 0}
-.visual-gallery{margin-top:52px}
-.gallery-heading{margin-bottom:18px}
-.gallery-heading h3,.evaluation h3,.roadmap h3{font-size:26px}
-.visual-grid{gap:16px}
-.visual-grid figure{padding:8px 8px 11px}
-.workplace-intro{gap:6%;margin-bottom:32px}
-.mechanism{padding:28px 5%}
-.mechanism-title{padding-bottom:18px}
-.mechanism-title h3{font-family:"Noto Serif SC",serif;font-size:25px}
-.mechanism-list article{padding:17px 0;gap:14px}
-.evaluation{margin-top:38px}
-.project-hero{padding:30px;gap:26px}
-.project-hero h3{font-size:30px}
-.project-body{padding:30px 0;gap:5%}
-.contribution-card{padding:20px 24px}
-.reflection-text p{line-height:1.9}
-.roadmap{margin-top:45px;padding:28px 5%}
-.roadmap-item{padding:17px 0}
-.closing-note{padding:52px 10px 15px}
-.closing-note p{font-size:23px}
-.references li{font-size:10.5px;line-height:1.65;padding:6px 0}
-.ai-statement{padding:20px 24px;margin-top:25px}
-.footer{padding:27px 8%}
-/* small English metadata remains only where it improves recognition of names / concepts */
-.nav a{font-size:12px;letter-spacing:0}
-.case-label,.card-no,.project-body h4,.roadmap-item>span{letter-spacing:.04em}
 @media(max-width:800px){
- .section{padding:58px 7%}.hero{min-height:0;padding-top:45px;padding-bottom:65px;gap:30px}
- .hero h1{font-size:44px}.section-heading h2{font-size:36px}
- .nav{gap:14px}.nav a{font-size:13px}
- .insight-grid,.values-row{grid-template-columns:1fr;gap:12px}
- .case-block{grid-template-columns:1fr;gap:6px;padding:22px 0}
- .project-hero{grid-template-columns:1fr;gap:12px;padding:22px}
- .roadmap-item{grid-template-columns:1fr;gap:5px}
- .visual-grid{grid-template-columns:1fr}
+  body{font-size:16px}
+  .nav a{font-size:14px}
+  .about-main p,.feature-intro p,.workplace-intro p,.reflection-text p{font-size:16px}
+  .insight-card p,.case-content p,.project-body p,.project-reflection p,.roadmap-item p{font-size:15px}
+  .references li{font-size:13.5px}
+}
+@media print{
+  html,body{font-size:10.5pt!important;line-height:1.58!important;color:#211f1b!important}
+  p,li,.about-main p,.feature-intro p,.workplace-intro p,.reflection-text p{font-size:10pt!important;color:#302c26!important;line-height:1.58!important}
+  .eyebrow,.small-label,.card-no,.case-label,.project-body h4,.roadmap-item>span{font-size:8.5pt!important;color:#604a31!important}
+  .insight-card p,.case-content p,.theory-lens p,.global-demographic p,.wellbeing-evidence p,.change-management p,.mechanism-list p,.project-body p,.project-reflection p,.roadmap-item p{font-size:9.5pt!important;color:#302c26!important;line-height:1.55!important}
+  .references li{font-size:9pt!important;color:#302c26!important;line-height:1.5!important}
+  .profile-row,.metric-row,.visual-grid figcaption,.contribution-card li,.ai-statement p{font-size:9.5pt!important;color:#302c26!important}
 }
