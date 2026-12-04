@@ -1,9 +1,12 @@
-# Joy Li Jueyi — Personal ePortfolio
+# Joy Li Jueyi｜个人数字作品集
 
-可直接部署到 GitHub Pages 的静态个人作品集网站。
+网站：https://joyselena.github.io/
 
-## 文件结构（发布时全部上传到仓库根目录）
-- `index.html` — 页面内容（已核查：无乱码字符、引用与文献一一对应）
-- `styles.css` / `script.js` — 样式与移动端导航
-- `assets/` — 个人照片、6 张视觉制品、2 段项目视频（文件夹名与层级不能改）
+## 更新说明
+- 将主要导航、模块标题和内容小标题统一为中文。
+- 保留必要的英文专有名称、品牌名称、学术术语与产品名称。
+- 压缩模块留白、统一字号层级与段落行距，保留少量强调性版式变化。
+- 未修改个人自评数据与项目经历。
 
+## 部署
+将 index.html、styles.css、script.js 上传并覆盖 GitHub 仓库中的同名文件。保留原有 assets 文件夹及其中图片、视频。
