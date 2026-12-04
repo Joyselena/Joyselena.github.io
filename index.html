@@ -9,66 +9,8 @@
 <title>Joy Li Jueyi｜个人数字作品集</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,400;0,500;1,400&amp;family=Noto+Serif+SC:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="styles.css" rel="stylesheet"/>
-<style>
-    .employment-block,.skills-insight,.design-thinking,.project-video-evidence,.reflection-model,.personal-radar-panel{margin:3.5rem 0}
-    .employment-copy{max-width:850px}.employment-copy h3,.skills-insight h3,.design-thinking h3,.project-video-evidence h3,.reflection-model h3,.personal-radar-panel h3{font-family:'Noto Serif SC',serif;font-size:1.45rem;font-weight:500;margin:.6rem 0 1rem}
-    .employment-copy p,.skills-insight-heading p,.design-steps p,.video-intro,.reflection-model-note,.personal-radar-panel p{line-height:1.9;color:#65615d}
-    .skills-insight{display:grid;grid-template-columns:1fr 1.1fr;gap:2rem;align-items:center;padding:2rem 0;border-top:1px solid #e8e3dc;border-bottom:1px solid #e8e3dc}
-    .radar-card{background:#fbfaf8;border:1px solid #e8e3dc;border-radius:18px;padding:1rem}
-    .radar-chart{width:100%;height:auto;max-height:380px}
-    .radar-grid polygon{fill:none;stroke:#ded8cf;stroke-width:1}.radar-grid line{stroke:#e5dfd7;stroke-width:1}
-    .radar-area{stroke-width:2;fill-opacity:.14}.radar-ai{fill:#a8a08e;stroke:#8d806e}.radar-human{fill:#7c9b8a;stroke:#638574}
-    .radar-labels{font:12px 'DM Sans','Noto Serif SC',sans-serif;fill:#5f5a54}
-    .radar-legend{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;font-size:.8rem;color:#777}.radar-legend span{display:flex;align-items:center;gap:.4rem}.radar-legend i{width:10px;height:10px;border-radius:50%;display:inline-block}.legend-ai{background:#8d806e}.legend-human{background:#638574}
-    .design-thinking{padding:2rem;background:#f5f3ef;border-radius:18px}.design-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-top:1.5rem}.design-steps article{border-top:1px solid #b9b1a5;padding-top:.8rem}.design-steps article span{font-size:.65rem;letter-spacing:.08em;color:#8b806f}.design-steps h4{margin:.55rem 0;font-size:.95rem}.design-steps p{font-size:.82rem}
-    .project-video-evidence{margin-top:3rem}.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1.2rem}.video-grid figure{margin:0}.video-grid video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#111;border-radius:12px}.video-grid figcaption{padding:.7rem 0;color:#625d56;font-size:.86rem}.video-grid figcaption b{margin-right:.5rem;color:#9a8b77}
-    .reflection-model{padding:1.5rem 1.8rem;background:#f5f3ef;border-radius:16px;margin-bottom:1.5rem}.reflection-text h4{font-size:.95rem;margin:1.6rem 0 .4rem;color:#82735f}.personal-radar-panel{display:grid;grid-template-columns:.9fr 1.1fr;gap:2rem;align-items:center;padding:2rem 0;border-top:1px solid #e8e3dc}.radar-pending{display:inline-block;padding:.45rem .8rem;background:#eee9e1;border-radius:20px;font-size:.8rem}.personal-radar-placeholder{opacity:.85}.radar-center-text{font:16px 'Noto Serif SC',serif;fill:#938a7e}
-    @media(max-width:800px){.skills-insight,.personal-radar-panel{grid-template-columns:1fr}.design-steps{grid-template-columns:1fr 1fr}.video-grid{grid-template-columns:1fr}}
-    @media(max-width:520px){.design-steps{grid-template-columns:1fr}}
-  
-    .personal-radar-section{margin:3.8rem 0;padding:2.2rem 0;border-top:1px solid #e8e3dc}
-    .personal-radar-intro{max-width:760px;margin-bottom:1.5rem}
-    .personal-radar-intro h3{font-family:'Noto Serif SC',serif;font-size:1.55rem;font-weight:500;margin:.6rem 0}
-    .personal-radar-intro p:not(.eyebrow){color:#65615d;line-height:1.9}
-    .personal-radar-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
-    .personal-radar-card{background:#fbfaf8;border:1px solid #e8e3dc;border-radius:18px;padding:1.2rem;min-width:0}
-    .personal-radar-card h4{font-family:'Noto Serif SC',serif;font-weight:500;font-size:1.12rem;margin:.45rem 0}
-    .radar-card-kicker{font-size:.65rem;letter-spacing:.12em;color:#9a8b77}
-    .radar-scoreline{font-size:.82rem;color:#777}.radar-scoreline strong{font-size:1rem;color:#4f665a}
-    .radar-card-chart{width:100%;overflow:hidden}
-    .radar-six{width:100%;height:auto;max-height:420px}
-    .radar-six .radar-grid polygon{fill:none;stroke:#ded8cf;stroke-width:1}
-    .radar-six .radar-grid line{stroke:#e5dfd7;stroke-width:1}
-    .radar-six .radar-labels{font:11px 'DM Sans','Noto Serif SC',sans-serif;fill:#5f5a54}
-    .radar-six text:not(.radar-center-text){font:11px 'DM Sans','Noto Serif SC',sans-serif;fill:#5f5a54}
-    .radar-six .radar-primary{fill:#7c9b8a;stroke:#638574;stroke-width:2;fill-opacity:.22}
-    .radar-six .radar-compare{fill:#b69a78;stroke:#a28765;stroke-width:2;fill-opacity:.13}
-    .radar-six .primary-dot{fill:#638574}.radar-six .compare-dot{fill:#a28765}
-    .radar-six .radar-center-text{font:13px 'Noto Serif SC',serif;fill:#81796e}
-    .radar-caption{font-size:.8rem;color:#777;line-height:1.7;margin:.5rem 0 0}
-    .personal-radar-wide{grid-column:1/-1}
-    .radar-gap-layout{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:center}
-    .radar-gap-copy{font-size:.82rem;color:#625d56}
-    .gap-key{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:.25rem}
-    .current-key{background:#638574}.target-key{background:#a28765}
-    .gap-list{list-style:none;padding:0;margin:.8rem 0}
-    .gap-list li{display:grid;grid-template-columns:1fr auto auto;gap:.65rem;padding:.55rem 0;border-bottom:1px solid #ebe6df;align-items:center}
-    .gap-list li b{font-weight:500}.gap-list li span{color:#777;font-variant-numeric:tabular-nums}.gap-list li em{font-style:normal;color:#718b7b;font-weight:600}
-    @media(max-width:850px){.personal-radar-grid{grid-template-columns:1fr}.personal-radar-wide{grid-column:auto}.radar-gap-layout{grid-template-columns:1fr}}
-
-  
-    .industry-skill-matrix{margin:3rem 0;padding:1.6rem;background:#f7f4ee;border-radius:16px}
-    .industry-skill-matrix h3{font-family:'Noto Serif SC',serif;font-weight:500;font-size:1.35rem;margin:.5rem 0 1rem}
-    .skill-table-wrap{overflow-x:auto}
-    .skill-table{width:100%;border-collapse:collapse;font-size:.82rem;color:#5f5a54}
-    .skill-table th,.skill-table td{padding:.8rem .65rem;text-align:left;border-bottom:1px solid #e5ded4;vertical-align:top}
-    .skill-table th{font-weight:600;color:#8d7b63;background:#eee8de}
-    .skill-table td:first-child{white-space:nowrap;font-weight:600;color:#4f4a43}
-    @media(max-width:600px){.skill-table{min-width:560px}}
-
-  </style>
 </head>
 <body>
 <div class="topline"><span>JOY LI JUEYI</span><span>个人数字作品集 · 2026</span></div>

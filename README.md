@@ -1,12 +1,13 @@
-# Joy Li Jueyi｜个人数字作品集
+# Joy Li Jueyi — Professional ePortfolio
 
-网站：https://joyselena.github.io/
+Live site: https://joyselena.github.io/
 
-## 更新说明
-- 将主要导航、模块标题和内容小标题统一为中文。
-- 保留必要的英文专有名称、品牌名称、学术术语与产品名称。
-- 压缩模块留白、统一字号层级与段落行距，保留少量强调性版式变化。
-- 未修改个人自评数据与项目经历。
+## Design (v3 — Professional / Recruiter Edition)
+- Rebuilt the entire stylesheet into one clean design system: deep navy + professional blue palette, neutral grays, no decorative/editorial styling.
+- Unified typography: one sans-serif font stack (Inter + Noto Sans SC), a fixed type scale (CSS variables), consistent line-height and spacing.
+- Removed the inline `<style>` block from index.html (it was overriding the main stylesheet and causing inconsistent font sizes).
+- Removed serif fonts (Playfair Display / Noto Serif SC) and photo tilt effect.
+- Kept all content, self-assessment data, project details, links and videos unchanged.
 
-## 部署
-将 index.html、styles.css、script.js 上传并覆盖 GitHub 仓库中的同名文件。保留原有 assets 文件夹及其中图片、视频。
+## Deploy
+Upload and overwrite `index.html`, `styles.css`, `script.js` in the GitHub repo. Keep the existing `assets/` folder (images + videos) as-is.
